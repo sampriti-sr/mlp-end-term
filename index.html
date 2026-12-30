@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>END TERM – Topicwise | Machine Learning Practice</title>
+  <meta name="description" content="Interactive topic-wise End Term revision and practice platform for Machine Learning Practice (95 past exam questions across 7 topics and 20 subtopics)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn btn-sm menu-toggle" id="menuToggleBtn" aria-label="Toggle topics sidebar" aria-expanded="false">
+        &#9776; Topics
+      </button>
+      <a class="brand-link" href="#/" id="brandHomeLink">
+        <span class="brand-badge">END TERM</span>
+        <span class="brand-title">END TERM &ndash; Topicwise</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <div class="top-progress-pill" id="topProgressPill" title="Overall End Term preparation progress">
+        <span id="topProgressText">0 / 95 Attempted</span>
+        <span class="pill-sep">&middot;</span>
+        <strong id="topProgressPct">0%</strong>
+      </div>
+      <button type="button" class="btn btn-sm" id="dashboardBtn">Dashboard</button>
+      <button type="button" class="btn btn-sm" id="themeToggleBtn" aria-label="Toggle light and dark theme">Dark Mode</button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Left Topicwise Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="End Term Topics Navigation">
+      <div class="sidebar-summary">
+        <div class="summary-row">
+          <span>Overall Completion</span>
+          <strong id="sidebarPct">0%</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="sidebarProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="sidebar-stats-mini" id="sidebarStatsMini">
+          <span class="mini-stat correct" id="sidebarCorrect">0 correct</span>
+          <span class="mini-stat incorrect" id="sidebarIncorrect">0 incorrect</span>
+          <span class="mini-stat left" id="sidebarRemaining">95 left</span>
+        </div>
+      </div>
+
+      <div class="sidebar-quick-links">
+        <a href="#/" class="quick-link active" id="navDashboard">Overview Dashboard</a>
+        <a href="#/filter/incorrect" class="quick-link" id="navIncorrect">
+          <span>Needs Review (Incorrect)</span>
+          <span class="count-chip rose" id="navIncorrectCount">0</span>
+        </a>
+        <a href="#/filter/flagged" class="quick-link" id="navFlagged">
+          <span>Key Check Flagged</span>
+          <span class="count-chip amber" id="navFlaggedCount">0</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Topics and subtopics"></nav>
+
+      <div class="sidebar-footer">
+        <span class="storage-note">Progress saved locally in your browser.</span>
+        <button type="button" class="btn btn-danger btn-sm" id="resetProgressBtn">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="mainContent">
+      <div class="content-container" id="appStage">
+        <div class="state-panel">
+          <h2>Loading End Term Question Bank&hellip;</h2>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Structured Question Data (separate from UI logic) -->
+  <script src="./data/meta.js"></script>
+  <script src="./data/section-1-2.js"></script>
+  <script src="./data/section-3.js"></script>
+  <script src="./data/section-4-5.js"></script>
+  <script src="./data/section-6-7.js"></script>
+
+  <!-- Interactive Application Controller -->
+  <script src="./app.js"></script>
+</body>
+</html>
